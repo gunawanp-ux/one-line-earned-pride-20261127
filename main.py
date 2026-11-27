@@ -14,6 +14,9 @@ ENTRY = (
 
 
 def main() -> None:
+    # Gate: the entry must be 1-240 characters of non-whitespace text.
+    assert 1 <= len(ENTRY) <= 240, f"entry length {len(ENTRY)} out of range"
+    assert ENTRY.strip(), "entry must not be only whitespace"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
